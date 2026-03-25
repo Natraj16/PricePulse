@@ -1,7 +1,31 @@
 import Image from "next/image";
-import {LogIn } from "lucide-react";
+import {LogIn, Rabbit, Shield, Bell} from "lucide-react";
 import { Button } from "@/components/ui/button";
 export default function Home() {
+
+  const user=null;
+  const products=[];
+
+
+  const FEATURES = [
+    {
+      icon: Rabbit,
+      title: "Lightning Fast",
+      description:
+        "Deal Drop extracts prices in seconds, handling JavaScript and dynamic content",
+    },
+    {
+      icon: Shield,
+      title: "Always Reliable",
+      description:
+        "Works across all major e-commerce sites with built-in anti-bot protection",
+    },
+    {
+      icon: Bell,
+      title: "Smart Alerts",
+      description: "Get notified instantly when prices drop below your target",
+    },
+  ];
   return (
     <main className="min-h-screen bg-linear-to-br from-orange-50 via-white to-orange-50"> 
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 " sticky top-0 z-10>
@@ -24,7 +48,41 @@ export default function Home() {
         </Button>
         </div>
       </header>
-      
+      <section className="py-20 px-4">
+      <div className="max-w-7xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-6 py-2 rounded-full text-sm font-medium mb-6">
+        Made with ❤️ to save you money with deal pops!
+      </div>
+      <h2 className="text-5xl font-bold tetxt-gray-900 mb-4 tracking-tight"> 
+        Never miss a price drop
+      </h2>
+      <p className="text-xl text-grey-600 mb-12 max-w-2xl mx-auto">
+        Track prices from any e-commerce site and get instant 
+        alerts when they drop below your target. No more manual 
+        checking or missed deals!</p>
+
+        {/* Add Product Form */}
+
+
+        {/* Features Section */}
+        {products.length==0 && (
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
+          {FEATURES.map(({icon: Icon, title, description})=>(
+            <div
+            key={title}
+            className="bg-white p-6 rounded-xl border border-gray-200"
+            >
+              <div className="w-12 h-12 bg-orange-100 rounded-lg flex itmes-center justify-center mb-4 mx-auto">
+                <Icon className="w-6 h-6 text-orange-500"/>
+              </div>
+<h3 className="font-bold text-gray-900 mb-2">{title}</h3>
+              <p className="text-sm text-gray-600">{description}</p>
+            </div>
+          ))}
+          </div>
+        )}
+      </div>
+        </section>
     </main>
   );
 }

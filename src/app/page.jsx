@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {LogIn, Rabbit, Shield, Bell} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AddProductForm from "@/components/ui/AddProductForm";
 export default function Home() {
 
   const user=null;
@@ -53,16 +54,16 @@ export default function Home() {
         <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-6 py-2 rounded-full text-sm font-medium mb-6">
         Made with ❤️ to save you money with deal pops!
       </div>
-      <h2 className="text-5xl font-bold tetxt-gray-900 mb-4 tracking-tight"> 
+      <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight"> 
         Never miss a price drop
       </h2>
-      <p className="text-xl text-grey-600 mb-12 max-w-2xl mx-auto">
+      <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
         Track prices from any e-commerce site and get instant 
         alerts when they drop below your target. No more manual 
         checking or missed deals!</p>
 
         {/* Add Product Form */}
-
+        <AddProductForm user={user} />
 
         {/* Features Section */}
         {products.length==0 && (
